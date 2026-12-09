@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LanzLyora Payments</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c1e, #14142b, #1b1b3a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 45px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+            text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+        }
+
+        .jam {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 16px;
+            border-radius: 18px;
+            text-align: center;
+            color: #e4e4e7;
+            font-size: 24px;
+            margin-bottom: 32px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .menu-pembayaran {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            color: white;
+        }
+
+        .btn-dana {
+            background: linear-gradient(135deg, #0084d6, #38bdf8);
+            box-shadow: 0 0 20px rgba(0, 132, 214, 0.5);
+        }
+
+        .btn-qris {
+            background: linear-gradient(135deg, #22c55e, #86efac);
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .btn-masuk {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+        }
+
+        .btn-salin {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-unduh {
+            background: linear-gradient(135deg, #ef4444, #fb7185);
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.5);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .halaman {
+            display: none;
+        }
+
+        .halaman.aktif {
+            display: block;
+        }
+
+        .kotak-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.12);
+        }
+
+        .nomor {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 12px 0;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+        }
+
+        .kembali {
+            margin-top: 24px;
+            background: linear-gradient(135deg, #64748b, #94a3b8);
+            box-shadow: 0 0 15px rgba(148, 163, 184, 0.4);
+        }
+
+        img {
+            width: 260px;
+            border-radius: 16px;
+            margin-top: 12px;
+            box-shadow: 0 0 22px rgba(34, 197, 94, 0.45);
+        }
+
+        .warning {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 16px;
+            color: #fecaca;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HALAMAN AWAL / WELCOME -->
+        <div id="halamanAwal" class="halaman aktif">
+            <h1>✨ Welcome To LanzLyora Payments ✨</h1>
+            <div class="jam" id="jamWaktu"></div>
+            <div class="menu-pembayaran">
+                <button class="btn btn-masuk" onclick="bukaMenuPayment()">💳 Menu Payment</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN MENU PAYMENT -->
+        <div id="halamanPayment" class="halaman">
+            <h1>💳 Pembayaran</h1>
+            <div class="jam" id="jamWaktu2"></div>
+            <div class="menu-pembayaran">
+                <button class="btn btn-dana" onclick="bukaDana()">💙 Bayar via DANA</button>
+                <button class="btn btn-qris" onclick="bukaQris()">📱 Bayar via QRIS</button>
+                <button class="btn kembali" onclick="kembaliKeAwal()">← Kembali</button>
+            </div>
+        </div>
+
+        <!-- HALAMAN DANA -->
+        <div id="halamanDana" class="halaman">
+            <h1>💙 Pembayaran DANA</h1>
+            <div class="kotak-info">
+                <p style="font-size:18px;">Atas Nama</p>
+                <p class="nomor">E/A</p>
+                <p style="font-size:18px;">Nomor DANA</p>
+                <p class="nomor" id="nomorDana">083895973361</p>
+                <button class="btn btn-salin" onclick="salinNomor()">📋 Salin Nomor</button>
+            </div>
+            <div class="warning">
+                ‼️Warning: Setelah Pembayaran Berhasil, Mohon Untuk Kirim Screenshot Bukti Transfer Nya Ke Admin Untuk Menghindari Dari Penipuan
+            </div>
+            <button class="btn kembali" onclick="kembaliKePayment()" style="margin-top:24px;">← Kembali</button>
+        </div>
+
+        <!-- HALAMAN QRIS -->
+        <div id="halamanQris" class="halaman">
+            <h1>📱 Pembayaran QRIS</h1>
+            <div class="kotak-info">
+                <p style="font-size:18px;">Scan QRIS di bawah ini</p>
+                <br>
+                <img src="https://ganga--link--ghhzdp9sv8hk.code.run/i/7bwl0nw7qi.jpg" alt="QRIS" id="gambarQris">
+                <button class="btn btn-unduh" onclick="unduhQris()">⬇️ Unduh Qris</button>
+            </div>
+            <div class="warning">
+                ‼️Warning: Setelah Pembayaran Berhasil, Mohon Untuk Kirim Screenshot Bukti Transfer Nya Ke Admin Untuk Menghindari Dari Penipuan
+            </div>
+            <button class="btn kembali" onclick="kembaliKePayment()" style="margin-top:24px;">← Kembali</button>
+        </div>
+    </div>
+
+    <script>
+        function tampilkanJam() {
+            const sekarang = new Date();
+            const jam = String(sekarang.getHours()).padStart(2, '0');
+            const menit = String(sekarang.getMinutes()).padStart(2, '0');
+            const detik = String(sekarang.getSeconds()).padStart(2, '0');
+            const teks = `⏰ ${jam} : ${menit} : ${detik}`;
+            document.getElementById('jamWaktu').innerText = teks;
+            document.getElementById('jamWaktu2').innerText = teks;
+        }
+        tampilkanJam();
+        setInterval(tampilkanJam, 1000);
+
+        function sembunyikanSemua() {
+            document.querySelectorAll('.halaman').forEach(h => h.classList.remove('aktif'));
+        }
+
+        function bukaMenuPayment() {
+            sembunyikanSemua();
+            document.getElementById('halamanPayment').classList.add('aktif');
+        }
+
+        function bukaDana() {
+            sembunyikanSemua();
+            document.getElementById('halamanDana').classList.add('aktif');
+        }
+
+        function bukaQris() {
+            sembunyikanSemua();
+            document.getElementById('halamanQris').classList.add('aktif');
+        }
+
+        function kembaliKeAwal() {
+            sembunyikanSemua();
+            document.getElementById('halamanAwal').classList.add('aktif');
+        }
+
+        function kembaliKePayment() {
+            sembunyikanSemua();
+            document.getElementById('halamanPayment').classList.add('aktif');
+        }
+
+        function salinNomor() {
+            const nomor = document.getElementById('nomorDana').innerText;
+            navigator.clipboard.writeText(nomor);
+            alert('✅ Nomor DANA berhasil disalin!');
+        }
+
+        function unduhQris() {
+            const link = document.createElement('a');
+            link.href = 'https://ganga--link--ghhzdp9sv8hk.code.run/i/7bwl0nw7qi.jpg';
+            link.download = 'qris.png';
+            link.click();
+        }
+    </script>
+</body>
+</html>
